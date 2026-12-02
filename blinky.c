@@ -20,11 +20,11 @@ void led_init(void) {
 }
 
 void led_on(void) {
-  PORTB->OUTCLR = LED_PIN; // LED ON
+  PORTB->OUTCLR = LED_PIN;
 }
 
 void led_off(void) {
-  PORTB->OUTSET = LED_PIN; // LED OFF
+  PORTB->OUTSET = LED_PIN;
 }
 
 void delay(void) {
