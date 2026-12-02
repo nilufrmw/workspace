@@ -30,9 +30,9 @@ void led_off(void) {
 
 void delay(void) {
   volatile int cnt = 0;
-    for(cnt = 0; cnt < 1000000; cnt++) {
-      ;
-    }
+  for(cnt = 0; cnt < 1000000; cnt++) {
+    ;
+  }
 }
 
 int main(void) {
