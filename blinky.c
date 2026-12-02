@@ -3,7 +3,6 @@
 #define PORTB   ((volatile struct port *) 0x41004480UL)
 #define LED_PIN (1UL << 10) // PB10
 
-
 struct port {
   volatile uint32_t DIR;     /* Offset 0x00: Data Direction */
   volatile uint32_t DIRTGL;  /* Offset 0x04: Data Direction Toggle */
