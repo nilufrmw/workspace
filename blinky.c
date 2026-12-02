@@ -1,6 +1,6 @@
 #include <stdint.h>
 
-#define PORTB   ((volatile struct port *)0x41004480UL)
+#define PORTB   ((volatile struct port *) 0x41004480UL)
 #define LED_PIN (1UL << 10) // PB10
 
 
