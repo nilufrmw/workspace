@@ -1,4 +1,4 @@
 typedef enum {
-  read = 0x0,
-  write = 0x1
-} action;
+  transmit = 0x0,
+  recieve = 0x1
+} uart_mode;
