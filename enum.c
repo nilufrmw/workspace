@@ -1,5 +1,4 @@
-typedef enum options {
-  OPT1 = 0,
-  OPT2 = 1,
-  OPT3 = 2,
-};
+typedef enum {
+  read = 0x0;
+  write = 0x1;
+} action;
