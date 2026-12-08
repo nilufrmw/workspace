@@ -10,7 +10,7 @@ struct uart {
   uint8_t ignore1[2]; // ignore last 2 registers
 };
 
-void uart_send_char(unsigned char data) {
+void uart_send_char(unsigned char c) {
   while(!((UART->lsr) & (TR_EMPTY))); // wait for transmission to end
-  uart->dhr = data;
+  uart->dhr = c;
 }
