@@ -1,6 +1,7 @@
 #include <stdint.h>
 
 #define UART     ((struct uart *) 0x1000)
+
 // transmitter empty
 #define LSR_TEMT 0x40 
 
