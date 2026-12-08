@@ -6,16 +6,16 @@
 #include "../conf.h"
 #include "../user.h"
 
-#define        LPADDR        0177514
+#define LPADDR  0177514
 
-#define        IENABLE        0100
-#define        DONE        0200
+#define IENABLE 0100
+#define DONE    0200
 
-#define        LPPRI        10
-#define        LPLWAT        50
-#define        LPHWAT        100
-#define        EJLINE        60
-#define        MAXCOL        80
+#define LPPRI  10
+#define LPLWAT 50
+#define LPHWAT 100
+#define EJLINE 60
+#define MAXCOL 80
 
 struct {
   int lpsr;
