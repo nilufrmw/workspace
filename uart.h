@@ -10,6 +10,6 @@ struct uart {
 };
 
 void uart_send_char(unsigned char data) {
-  while(!((uart->lsr) & (LSR_TEMT)); // wait for transmission to end
+  while(!((uart->lsr) & (LSR_TEMT))); // wait for transmission to end
   uart->dhr = data;
 }
