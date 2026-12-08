@@ -1,5 +1,5 @@
 /*
-Unix line printer driver implementing 
+Unix line printer (LP11 by DEC) driver implementing 
 from scratch as an educational exercise.
 
 Author: Nihal
