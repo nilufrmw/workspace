@@ -154,7 +154,7 @@ lpcanon(c)
 lpstart() {
   register int c;
   while(LPADDR->lpsr&DONE && (c = getc(&lp11)) >= 0)
-  LPADDR->lpbuf = c;
+    LPADDR->lpbuf = c;
 }
 
 lpint() {
