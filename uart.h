@@ -6,3 +6,7 @@ struct uart {
   uint8_t lsr; // line status register
   uint8_t ignore1[2]; // ignore last 2 registers
 };
+
+void uart_send_char(char c) {
+  // todo
+}
