@@ -2,8 +2,7 @@
 
 #define UART     ((struct uart *) 0x1000)
 
-// transmitter empty
-#define LSR_TEMT 0x40 
+#define TR_EMPTY 0x40 // transmitter empty
 
 struct uart {
   volatile uint8_t dhr; // data hold register
@@ -13,6 +12,6 @@ struct uart {
 };
 
 void uart_send_char(unsigned char data) {
-  while(!((UART->lsr) & (LSR_TEMT))); // wait for transmission to end
+  while(!((UART->lsr) & (TR_EMPTY))); // wait for transmission to end
   uart->dhr = data;
 }
