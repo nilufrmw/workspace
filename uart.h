@@ -1,7 +1,6 @@
 #include <stdint.h>
 
 #define UART     ((struct uart *) 0x1000)
-
 #define TR_EMPTY 0x40 // transmitter empty
 
 struct uart {
