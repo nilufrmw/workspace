@@ -151,29 +151,25 @@ lpcanon(c)
         }
 }
 
-lpstart()
-{
-        register int c;
-
-        while (LPADDR->lpsr&DONE && (c = getc(&lp11)) >= 0)
-                LPADDR->lpbuf = c;
+lpstart() {
+  register int c;
+  while(LPADDR->lpsr&DONE && (c = getc(&lp11)) >= 0)
+  LPADDR->lpbuf = c;
 }
 
-lpint()
-{
-        register int c;
-
-        lpstart();
-        if (lp11.cc == LPLWAT || lp11.cc == 0)
-                wakeup(&lp11);
+lpint() {
+ register int c;
+ lpstart();
+ if (lp11.cc == LPLWAT || lp11.cc == 0)
+   wakeup(&lp11);
 }
 
-lpoutput(c)
-{
-        if (lp11.cc >= LPHWAT)
-                sleep(&lp11, LPPRI);
-        putc(c, &lp11);
-        spl4();
-        lpstart();
-        spl0();
+lpoutput(c) {
+  if(lp11.cc >= LPHWAT) {
+    sleep(&lp11, LPPRI);
+  }
+  putc(c, &lp11);
+  spl4();
+  lpstart();
+  spl0();
 }
