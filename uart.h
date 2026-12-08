@@ -1,5 +1,6 @@
 #include <stdint.h>
 
+#define UART     ((struct uart *) 0x1000)
 #define LSR_TEMT 0x40 // transmitter empty
 
 struct uart {
@@ -10,6 +11,6 @@ struct uart {
 };
 
 void uart_send_char(unsigned char data) {
-  while(!((uart->lsr) & (LSR_TEMT))); // wait for transmission to end
+  while(!((UART->lsr) & (LSR_TEMT))); // wait for transmission to end
   uart->dhr = data;
 }
