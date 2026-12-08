@@ -1,7 +1,8 @@
 #include <stdint.h>
 
 #define UART     ((struct uart *) 0x1000)
-#define LSR_TEMT 0x40 // transmitter empty
+// transmitter empty
+#define LSR_TEMT 0x40 
 
 struct uart {
   volatile uint8_t dhr; // data hold register
