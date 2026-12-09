@@ -1,3 +1,3 @@
-#include "kernel/uart.h"
+#include "kernel/uart.c"
 
 // todo
