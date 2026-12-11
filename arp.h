@@ -3,8 +3,11 @@
 //
 
 struct arp {
-  uint16 hrd;
-  uint16 pro;
-  uint8  hln;
-  uint8  pln;
+  uint16 hrd; // format of hardware address
+  uint16 pro; // format of protocol address
+  uint8  hln; // length of hardware address
+  uint8  pln; // length of protocol address
+  uint16 op;  // operation
+
+  char sha[ETHADDR_LEN]; // sender hardware address
 } __attribute__((packed));
