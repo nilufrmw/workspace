@@ -3,4 +3,4 @@ struct emp {
   char   addr[50];
   int    ssn;
   double salary;
-}
+};
