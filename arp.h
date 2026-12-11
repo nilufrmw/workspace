@@ -10,4 +10,5 @@ struct arp {
   uint16 op;  // operation
 
   char sha[ETHADDR_LEN]; // sender hardware address
+  uint32 sip; // sender IP address
 } __attribute__((packed));
