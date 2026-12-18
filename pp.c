@@ -1,0 +1,3 @@
+#define INPUT_MODE     1
+#define INPUT_BUFSIZE  10
+#define OUTPUT_BUFSIZE 20
