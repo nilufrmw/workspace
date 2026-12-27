@@ -1,6 +1,6 @@
 #include <stdint.h>
 
-#define TR_EMPTY 0x40 // transmitter empty
+#define TR_EMPTY 0x40 /* transmitter empty */
 
 struct uart {
   volatile uint8_t dhr; // data hold register
