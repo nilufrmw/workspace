@@ -25,8 +25,7 @@ volatile struct uart *uart = (void *)0x42001C00UL;
 
 #define INTFLAG_DRE         (1U << 0)       /* Data Register Empty (ready to send) */
 
-void uart_init(void)
-{
+void uart_init(void) {
   /* 1. Enable TX (8-bit frame and 1 stop bit are reset defaults) */
   uart->ctrlb = UART_TXEN;
   while (uart->syncbusy & SYNC_CTRLB) {
@@ -41,9 +40,7 @@ void uart_init(void)
   }
 }
 
-void uart_send_byte(uint8_t byte)
-{
-  while (!(uart->intflag & INTFLAG_DRE)) {
-  }
+void uart_send_byte(uint8_t byte) {
+  while (!(uart->intflag & INTFLAG_DRE));
   uart->data = byte;
 }
