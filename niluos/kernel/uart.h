@@ -1,2 +1,4 @@
-void uart_send_char(char c);
-void uart_send_text(char *s);
+#pragma once
+#include <stdint.h>
+
+void uart_send_char(uint8_t c);
