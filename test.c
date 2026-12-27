@@ -13,25 +13,25 @@ struct uart {
   uint16_t data;          /* 0x28: Transmit / receive shift data */
 };
 
-volatile struct uart *uart = (void *)0x42001C00UL;
+volatile struct uart *uart = (void *)0x42001C00;
 
-#define UART_ENABLE         (1UL << 1)      /* Enable SERCOM5 UART */
-#define UART_MODE_INT_CLK   (0x1UL << 2)    /* UART mode with internal clock */
-#define UART_DORD_LSB       (1UL << 30)     /* Transmit LSB first */
-#define UART_TXEN           (1UL << 16)     /* Enable transmitter */
+#define UART_ENABLE         0x02            /* Bit 1: Enable SERCOM5 UART */
+#define UART_MODE_INT_CLK   0x04            /* Bits 4:2 = 0x1: Internal clock mode */
+#define UART_DORD_LSB       (1 << 30)       /* Bit 30: Transmit LSB first */
+#define UART_TXEN           (1 << 16)       /* Bit 16: Enable transmitter */
 
-#define SYNC_ENABLE         (1UL << 1)      /* ENABLE bit sync busy */
-#define SYNC_CTRLB          (1UL << 2)      /* CTRLB write sync busy */
+#define SYNC_ENABLE         0x02            /* Bit 1: ENABLE bit sync busy */
+#define SYNC_CTRLB          0x04            /* Bit 2: CTRLB write sync busy */
 
-#define INTFLAG_DRE         (1U << 0)       /* Data Register Empty (ready to send) */
+#define INTFLAG_DRE         0x01            /* Bit 0: Data Register Empty */
 
 void uart_init(void) {
   /* 1. Enable TX (8-bit frame and 1 stop bit are reset defaults) */
   uart->ctrlb = UART_TXEN;
-  while(uart->syncbusy & SYNC_CTRLB);
+  while (uart->syncbusy & SYNC_CTRLB);
 
   /* 2. Set 9600 baud @ 1 MHz */
-  uart->baud = 0xD8ADU;
+  uart->baud = 0xD8AD;
 
   /* 3. Configure internal clock, LSB-first, TX on PAD[0], and enable UART */
   uart->ctrla = UART_MODE_INT_CLK | UART_DORD_LSB | UART_ENABLE;
