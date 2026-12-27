@@ -4,9 +4,9 @@
 
 struct uart {
   volatile uint8_t dhr; // data hold register
-  uint8_t ignore0[4];   // ignore 4 registers
+  uint8_t  pad0[4];
   volatile uint8_t lsr; // line status register
-  uint8_t ignore1[2];   // ignore last 2 registers
+  uint8_t  pad[2];
 };
 
 void uart_send_byte(uint8_t byte) {
