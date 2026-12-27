@@ -30,10 +30,10 @@ void uart_init(void) {
   uart->ctrlb = UART_TXEN;
   while(uart->syncbusy & SYNC_CTRLB);
 
-  // 2. Set 9600 baud @ 1 MHz
+  // 2. 9600 baud @1 MHz
   uart->baud = 0xD8AD;
 
-  // 3. Configure internal clock, LSB-first, TX on PAD[0], and enable UART
+  // 3. internal clock, LSB-first, TX on PAD[0], and enable UART
   uart->ctrla = UART_MODE_INT_CLK | UART_DORD_LSB | UART_ENABLE;
   while(uart->syncbusy & SYNC_ENABLE);
 }
