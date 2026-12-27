@@ -14,13 +14,13 @@ struct uart {
   uint32_t ctrla;         /* 0x00: Control A (mode, bit order, enable) */
   uint32_t ctrlb;         /* 0x04: Control B (char size, TX/RX enable) */
   uint8_t  pad0[0x04];
-  uint16_t baud;          /* 0x0C: Baud rate generator value */
+  uint16_t baud;      
   uint8_t  pad1[0x0A];
-  uint8_t  intflag;       /* 0x18: Interrupt / polling status flags */
+  uint8_t  intflag;
   uint8_t  pad2[0x03];
-  uint32_t syncbusy;      /* 0x1C: Clock-domain synchronization busy */
+  uint32_t syncbusy;      // 0x1C: Clock-domain synchronization busy
   uint8_t  pad3[0x08];
-  uint16_t data;          /* 0x28: Transmit / receive shift data */
+  uint16_t data;
 };
 
 volatile struct uart *uart = (void *)0x42001C00;
