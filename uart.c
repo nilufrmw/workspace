@@ -9,6 +9,8 @@ struct uart {
   uint8_t  pad[2];
 };
 
+volatile struct uart *uart = (void *)0x1000;
+
 void uart_send_byte(uint8_t byte) {
   while(!((uart->lsr) & (TR_EMPTY))); // wait for transmission to end
   uart->dhr = byte;
