@@ -26,14 +26,14 @@ volatile struct uart *uart = (void *)0x42001C00;
 #define INTFLAG_DRE         0x01            /* Bit 0: Data Register Empty */
 
 void uart_init(void) {
-  // 1. Enable TX (8-bit frame and 1 stop bit are reset defaults)
+  // Enable TX (8-bit frame and 1 stop bit are reset defaults)
   uart->ctrlb = UART_TXEN;
   while(uart->syncbusy & SYNC_CTRLB);
 
   // 2. 9600 baud @1 MHz
   uart->baud = 0xD8AD;
 
-  // 3. internal clock, LSB-first, TX on PAD[0], and enable UART
+  // 3. Internal clock, LSB-first, TX on PAD[0], and enable UART
   uart->ctrla = UART_MODE_INT_CLK | UART_DORD_LSB | UART_ENABLE;
   while(uart->syncbusy & SYNC_ENABLE);
 }
