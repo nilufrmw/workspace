@@ -1,3 +1,5 @@
+# not runtime
+
     .data
     .globl score
 score:
