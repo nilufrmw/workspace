@@ -1,0 +1,1 @@
+Build a 1-bit switch: On paper (or in a free browser logic-gate simulator), draw a truth table for AND, OR, and NOT, then combine them to add two single bits (1 + 1 = 10 in binary - a half adder).
