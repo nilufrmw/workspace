@@ -1,1 +1,12 @@
 Count in binary & hex: Convert your age and the year 1991 into binary (0 s and 1 s) and hexadecimal (0-9, A-F ). Understand why hex exists: 4 binary bits fit neatly into 1 hex digit, so 1111 becomes F.
+
+Solution:
+
+My age 22, (23 in Jan)
+binary = 16 + 4 + 2 = 10110
+hex = 0x16
+
+Year 1991
+binary = 1024 + 512 + 256 + 128 + 64 + 4 + 2 + 1
+       = 0111 1100 0111
+hex = 7C7
